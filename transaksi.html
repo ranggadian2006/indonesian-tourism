@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaksi - Indonesian Tourism</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="transaksi">
+
+  <header id="hdr"></header>
+
+  <main>
+    <h2>Transaksi Wisatawan</h2>
+    <p>Pilih layanan, masukkan ke keranjang, lalu selesaikan pembayaran. Harga adalah perkiraan.</p>
+
+    <!-- Langkah 1: pilih layanan -->
+    <form id="formItem" novalidate>
+      <h3>1. Pilih layanan</h3>
+
+      <div class="dua">
+        <div>
+          <label for="jenis">Jenis layanan</label>
+          <select id="jenis">
+            <option value="hotel">Hotel</option>
+            <option value="paket">Paket wisata</option>
+            <option value="layanan">Transportasi dan tiket</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="item">Pilihan</label>
+          <select id="item"></select>
+        </div>
+
+        <div>
+          <label for="tgl">Tanggal mulai</label>
+          <input type="date" id="tgl">
+        </div>
+
+        <div id="boxDurasi">
+          <label for="durasi" id="lblDurasi">Jumlah malam</label>
+          <input type="number" id="durasi" value="1" min="1" max="30">
+        </div>
+
+        <div>
+          <label for="qty" id="lblQty">Jumlah kamar</label>
+          <input type="number" id="qty" value="1" min="1" max="20">
+        </div>
+      </div>
+
+      <div class="err" id="errItem"></div>
+      <button type="submit" class="btn">Tambah ke Keranjang</button>
+    </form>
+
+    <!-- Langkah 2: keranjang -->
+    <div class="box">
+      <h3>2. Keranjang</h3>
+      <div id="isiKeranjang"></div>
+    </div>
+
+    <!-- Langkah 3: data pemesan dan pembayaran -->
+    <form id="formBayar" novalidate>
+      <h3>3. Data pemesan dan pembayaran</h3>
+
+      <div class="dua">
+        <div>
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" placeholder="Sesuai paspor atau KTP">
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="nama@email.com">
+        </div>
+
+        <div>
+          <label for="negara">Asal negara</label>
+          <input type="text" id="negara" placeholder="Contoh: Indonesia">
+        </div>
+
+        <div>
+          <label for="mata">Mata uang pembayaran</label>
+          <select id="mata"></select>
+        </div>
+
+        <div>
+          <label for="bayar">Metode pembayaran</label>
+          <select id="bayar">
+            <option>Transfer bank</option>
+            <option>Kartu kredit</option>
+            <option>E-wallet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="err" id="errBayar"></div>
+      <button type="submit" class="btn">Bayar Sekarang</button>
+    </form>
+
+    <!-- Bukti transaksi muncul di sini -->
+    <div id="nota"></div>
+  </main>
+
+  <footer id="ftr"></footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

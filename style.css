@@ -1,0 +1,321 @@
+/* ==============================
+   Warna dan variabel
+   ============================== */
+:root {
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --ink: #222222;
+  --muted: #666666;
+  --line: #d9d3c8;
+  --main: #b3261e;
+  --navy: #1f3a5f;
+}
+
+/* Mode gelap mengikuti pengaturan perangkat */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c;
+    --card: #22252a;
+    --ink: #eeeeee;
+    --muted: #aaaaaa;
+    --line: #3a3e45;
+    --main: #e0584f;
+    --navy: #0f1d30;
+  }
+}
+
+
+/* ==============================
+   Dasar halaman
+   ============================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 22px 16px 40px;
+}
+
+h2 {
+  border-left: 5px solid var(--main);
+  padding-left: 10px;
+  margin-top: 0;
+}
+
+h3 {
+  margin: 0 0 4px;
+}
+
+
+/* ==============================
+   Header dan menu navigasi
+   ============================== */
+header {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 14px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 15px;
+}
+
+nav a:hover,
+nav a.on {
+  background: var(--main);
+}
+
+
+/* ==============================
+   Beranda
+   ============================== */
+.hero {
+  background: var(--main);
+  color: #ffffff;
+  padding: 36px 24px;
+  border-radius: 4px;
+  margin-bottom: 22px;
+}
+
+/* Foto latar beranda, aktif otomatis kalau gambar/hero.jpg ada */
+.hero.foto-latar {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("gambar/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 90px 24px;
+}
+
+.hero h2 {
+  border: 0;
+  padding: 0;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ffffff;
+  color: #b3261e;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 3px;
+}
+
+
+/* ==============================
+   Kartu dan grid
+   ============================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.foto {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.foto img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.card .body {
+  padding: 12px 14px;
+}
+
+.card ul {
+  margin: 6px 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.tag {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.price {
+  font-weight: bold;
+  color: var(--main);
+}
+
+
+/* ==============================
+   Tombol dan filter
+   ============================== */
+.btn {
+  display: inline-block;
+  background: var(--main);
+  color: #ffffff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.btn.abu {
+  background: var(--muted);
+}
+
+.bar {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bar button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.bar button.on {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+
+/* ==============================
+   Form dan tabel (halaman transaksi)
+   ============================== */
+form,
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.err {
+  color: var(--main);
+  font-size: 13px;
+  min-height: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th.r,
+td.r {
+  text-align: right;
+}
+
+.nota {
+  border: 2px dashed var(--navy);
+  padding: 16px;
+  margin-top: 18px;
+  background: var(--card);
+}
+
+
+/* ==============================
+   Footer dan tampilan HP
+   ============================== */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .dua {
+    grid-template-columns: 1fr;
+  }
+}
